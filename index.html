@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Happy Birthday Website 2.0 | Aoudumber Bade">
+    <meta name="github" content="https://github.com/Aoudumber-Bade">
+    <title>Birthday</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- PASSWORD SCREEN -->
+
+    <div class="lockScreen" id="lockScreen">
+
+        <div class="lock-box">
+
+            <!-- LEFT SIDE -->
+
+            <div class="lock-left">
+
+                <h1>HAPPY BIRTHDAY</h1>
+
+                <p>
+                    Hint : 😘
+                </p>
+
+                <!-- PASSWORD INPUT -->
+
+                <input type="password"
+                id="passwordInput"
+                readonly>
+
+                <!-- NUMBER PAD -->
+
+                <div class="number-pad">
+
+                    <button onclick="addNumber('1')">1</button>
+                    <button onclick="addNumber('2')">2</button>
+                    <button onclick="addNumber('3')">3</button>
+
+                    <button onclick="addNumber('4')">4</button>
+                    <button onclick="addNumber('5')">5</button>
+                    <button onclick="addNumber('6')">6</button>
+
+                    <button onclick="addNumber('7')">7</button>
+                    <button onclick="addNumber('8')">8</button>
+                    <button onclick="addNumber('9')">9</button>
+
+                    <button onclick="clearPassword()">⌫</button>
+                    <button onclick="addNumber('0')">0</button>
+                    <button onclick="checkPassword()">✔</button>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="lock-right">
+
+                <img src="./images/Front.jpg">
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- CAT QUESTION PAGE -->
+
+    <div class="catPage" id="catPage">
+
+        <div class="catBox">
+
+            <img
+            id="catImg"
+            src="./images/f1.gif"
+            class="cat-image">
+
+            <h2 id="catText">
+                Enna Accept Pannipiyaaaaa 💖
+            </h2>
+
+            <div class="catButtons">
+
+                <button
+                id="yesBtn"
+                onclick="openWishPage()">
+                Yes
+                </button>
+
+                <button
+                id="noBtn"
+                onclick="changeCat()">
+                No
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="heart-cursor"></div>
+    <!-- CONFETTI -->
+
+    <canvas id="confetti" style="display:none;"></canvas>
+    <div id="wrapper" style="display:none;">
+        <div class="flag__birthday">
+            <img src="./images/1.png" alt="" width="350" class="flag__left">
+            <img src="./images/1.png" alt="" width="350" class="flag__right">
+        </div>
+        <div class="content">
+            <div class="left">
+                <div class="title">
+                    <h1 class="happy">
+                        <span style="--t: 4s;">H</span>
+                        <span style="--t: 4.2s;">a</span>
+                        <span style="--t: 4.4s;">p</span>
+                        <span style="--t: 4.6s;">p</span>
+                        <span style="--t: 4.8s;">y</span>
+                    </h1>
+                    <h1 class="birthday">
+                        <span style="--t: 5s;">B</span>
+                        <span style="--t: 5.2s;">i</span>
+                        <span style="--t: 5.4s;">r</span>
+                        <span style="--t: 5.6s;">t</span>
+                        <span style="--t: 5.8s;">h</span>
+                        <span style="--t: 6s;">d</span>
+                        <span style="--t: 6.2s;">a</span>
+                        <span style="--t: 6.4s;">y</span>
+                    </h1>
+    
+                    <div class="hat">
+                        <img src="./images/hat.png" alt="" width="130">
+                    </div>
+                </div>
+                <!-- <div class="date__of__birth">
+                    <span></span>
+                </div> -->
+                <div class="btn">
+                    <button id="btn__letter">
+                        <div class="mail">
+                            Open Your Gift
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+            <div class="right">
+                <div class="box__account">
+                    <div class="image">
+                        <img src="./images/first.jpg" alt="">
+                    </div>
+                    <div class="name">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Thangoooooooo</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="balloon_one">
+                        <img width="100px" src="./images/balloon1.png" alt="">
+                    </div>
+                    <div class="balloon_two">
+                        <img width="100px" src="./images/balloon2.png" alt="">
+                    </div>
+                </div>
+                <div class="cricle">
+                    <div class="text__cricle">
+                        <span style="--i: 1;">h</span>
+                        <span style="--i: 2;">a</span>
+                        <span style="--i: 3;">p</span>
+                        <span style="--i: 4;">p</span>
+                        <span style="--i: 5;">y</span>
+                        <span style="--i: 6;">-</span>
+                        <span style="--i: 7;">b</span>
+                        <span style="--i: 8;">i</span>
+                        <span style="--i: 9;">r</span>
+                        <span style="--i: 10;">t</span>
+                        <span style="--i: 11;">h</span>
+                        <span style="--i: 12;">d</span>
+                        <span style="--i: 13;">a</span>
+                        <span style="--i: 14;">y</span>
+                        <span style="--i: 15;">-</span>
+                    </div>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+        </div>
+        <div class="decorate_star star1" style="--t: 15s;"></div>
+        <div class="decorate_star star2" style="--t: 15.2s;"></div>
+        <div class="decorate_star star3" style="--t: 15.4s;"></div>
+        <div class="decorate_star star4" style="--t: 15.6s;"></div>
+        <div class="decorate_star star5" style="--t: 15.8s;"></div>
+        <div class="decorate_flower--one" style="--t: 15s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_flower--two" style="--t: 15.3s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_flower--three" style="--t: 15.6s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_bottom">
+            <img src="./images/decorate.png" alt="" width="100">
+        </div>
+        <div class="smiley__icon">
+            <img src="./images/smiley_icon.png" alt="" width="100">
+        </div>
+
+
+        <div class="boxMail">
+            <i class="fa-solid fa-xmark"></i>
+            <div class="boxMail-container">
+                <div class="card1">
+                    <div class="userImg">
+                        <img src="images/imp.jpg" alt="">
+                    </div>
+                    <h4 class="username">To: My Deepika 💖<span class="underline"></span></h4>
+
+                    <h3>Happy Birthday</h3>
+                    <div class="imageCute">
+                        <img src="cute1.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECOND PAGE -->
+    <div class="ball-cursor"></div>
+    <div class="nextPage" id="nextPage">
+        <div class="glass-box">
+            <div class="nextPage-content">
+
+                <h1>Happy Birthday Deepika</h1>
+
+                <p>
+                    Ennala Mudinja Chinna Gift da.....
+                    <br>
+                    Romba la irukathu da etho unnaga summa panna nalla illana solidu parava illa
+                    <br>
+                    Next time unnaku naa itha vida nallatha panni thara...🥰
+                    <br>
+                    Ipo etho panniruka adjust pannika 😅
+ 
+                </p>
+                <div class="balloon-gallery">
+                    <div id="memory1" style="display:none;">
+                        Namma edutha first pic lots of Memories....
+
+                        80 la 2024 la en Birthday athuma edutha pic ithu.
+
+                        Entha oru bayamum illama edutha pic ithu.
+
+                        Antha year en bday va special akunathum intha moment.
+
+                        Irunthuthu tha start ennakang nee en v2 kita vanthu bus yearunathu.
+
+                        Naanu vanthathu.
+
+                        First year naa un kooda senthu celebrate panna ennoda bday.
+                    </div>
+                    <div id="memory2" style="display:none;">
+                        Ore mari dress potu edutha pic ithu rendu perum unexpected meet tha
+                        I think 60D la vanthom rendum perum sweat a irunthom apo edutha pic ithu....
+                    </div>
+
+                    <div id="memory3" style="display:none;">
+                        Aerohub la edutha pic da ithu annaiku tha namma sanda podama olanga anga irunthom nu nenaikura 😂
+                        and annaikutha namma neraiya pic and snap la eduthom... 
+                    </div>
+
+                    <div id="memory4" style="display:none;">
+                        Naa osichi kooda pakkatha naal un kooda bike la... ellame eppadi nadanthuchinu theriyala annaiku annaiku evng naa unna kondu poi vittathu aprm nyt confusion laiye suthitu meet pannathu
+                        Annaiku unnakaga naa wait pannitu aprm bike la vanthathu... etc... annaiku really naa romba hpy a iruntha
+                        bcoz unna hug pannitu un kooda bike la vantha annaiku atha and unnoda bike un kooda vanthathum atha first 
+                        last naa koodutha first kiss um intha pic ana annaiku nee atha feel pannala ennaku theriayalanu solita but naa unna kiss pannathu un sholder la annaiku tha...
+                    </div>
+
+                    <div class="memory-balloon"
+                        onclick="burstBalloon(
+                        'First Pic',
+                        document.getElementById('memory1').innerHTML,
+                        './images/img1.jpg'
+                        )">
+                        🎈
+                    </div>
+
+                    <div class="memory-balloon"
+                        onclick="burstBalloon(
+                        'Random Pic',
+                        document.getElementById('memory2').innerHTML,
+                        './images/img2.jpg'
+                        )">
+                        🎈
+                    </div>
+
+                    <div class="memory-balloon"
+                        onclick="burstBalloon(
+                        'Fun Pic',
+                        document.getElementById('memory3').innerHTML,
+                        './images/img3.jpg'
+                        )">
+                        🎈
+                    </div>
+
+                    <div class="memory-balloon"
+                        onclick="burstBalloon(
+                        'Love Pic',
+                        document.getElementById('memory4').innerHTML,
+                        './images/img4.jpg'
+                        )">
+                        🎈
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="popup-card" id="popupCard">
+
+            <div class="popup-content">
+
+                <span class="close-popup"
+                onclick="closeCard()">
+                ✕
+                </span>
+
+                <img src="" id="popupImg">
+
+                <h2 id="popupTitle"></h2>
+
+                <p id="popupText"></p>
+
+                <button id="finalBtn"
+                onclick="openFinalPage()">
+                    Final Surprise 💖
+                </button>
+
+            </div>
+
+        </div>
+        <div class="final-btn-container">
+
+            <button id="finalBtn">
+                Final Surprise 💖
+            </button>
+
+        </div>
+
+        
+        
+
+    </div>
+    <!-- FINAL PAGE -->
+
+    <div id="finalPage" style="display:none;">
+
+        <div class="finalBox">
+
+            <img src="./images/last.jpg" class="finalImg">
+
+            <h1>🤍 Happy Birthday Devika 🤍</h1>
+
+            <p>
+                Thank you for being part of my life.
+
+                Every memory we created together is special.
+
+                This website is just a small gift from me,
+                but the happiness and memories you gave me
+                are much bigger than this.
+
+                I hope this year brings you happiness,
+                success, peace and everything you wish for.
+
+                Once Again...
+
+                🤍 Happy Birthday Thangoooo 🎂💕
+            </p>
+
+            <button onclick="showEndMessage()">
+                One Last Message ✨
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="endMessage" style="display:none;">
+
+        <div class="endBox">
+
+            <h1>🤍</h1>
+
+            <h2>
+                No matter what happens...
+            </h2>
+
+            <h2>
+                You will always be special.
+            </h2>
+            <h2>
+                I always be with you
+            </h2>
+            <h1>
+                Happy Birthday da 🎂
+            </h1>
+
+        </div>
+
+    </div>
+
+</body>
+<script>
+    let balloonsLeft = 4;
+    let datetxt = "30 May";
+    let datatxtletter = "My love. You are a very special girl. I always silently thank you for coming into my life. Today, I wish you all the best, lots of health, and lots of joy. I always hope we will celebrate many more birthdays like this together. Happy birthday to you.💕";
+    let titleLetter = "To you";
+    let charArrDate = datetxt.split('');
+    let charArrDateLetter = datatxtletter.split('');
+    let charArrTitle = titleLetter.split('');
+    let currentIndex = 0;
+    let currentIndexLetter = 0;
+    let currentIndexTitle = 0;
+    let date__of__birth = document.querySelector(".date__of__birth span");
+    let text__letter = document.querySelector(".text__letter p");
+    setTimeout(function () {
+        timeDatetxt = setInterval(function () {
+            if (currentIndex < charArrDate.length) {
+                date__of__birth.textContent += charArrDate[currentIndex];
+                currentIndex++;
+            }
+            else {
+                let i = document.createElement("i");
+                i.className = "fa-solid fa-star"
+                document.querySelector(".date__of__birth").prepend(i)
+                document.querySelector(".date__of__birth").appendChild(i.cloneNode(true))
+                clearInterval(timeDatetxt)
+            }
+        }, 100)
+    }, 12000)
+
+    var intervalContent;
+    var intervalTitle;
+    $("#btn__letter").on("click", function () {
+        $(".box__letter").slideDown()
+        setTimeout(function () {
+            $(".letter__border").slideDown();
+        }, 1000)
+        setTimeout(function () {
+            intervalTitle = setInterval(function () {
+                if (currentIndexTitle < charArrTitle.length) {
+                    document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
+                    let i = document.createElement("i");
+                    i.className = "fa-solid fa-heart"
+                    document.querySelector(".title__letter").appendChild(i)
+                    currentIndexTitle++;
+                }
+                else {
+                    clearInterval(intervalTitle)
+                }
+            }, 100)
+        }, 2000)
+        setTimeout(function () {
+            document.querySelector("#heart__letter").classList.add("animationOp");
+            document.querySelector(".love__img").classList.add("animationOp");
+            document.querySelector("#mewmew").classList.add("animationOp");
+        }, 2800)
+        setTimeout(function () {
+            document.querySelectorAll(".heart").forEach((item) => {
+                item.classList.add("animation")
+            })
+        }, 3500)
+        setTimeout(function () {
+            intervalContent = setInterval(function () {
+                if (currentIndexLetter < charArrDateLetter.length) {
+                    text__letter.textContent += charArrDateLetter[currentIndexLetter];
+                    currentIndexLetter++;
+                }
+                else {
+                    clearInterval(intervalContent)
+                }
+            }, 50)
+        }, 6000)
+    })
+    $(".close").on("click", function () {
+        clearInterval(intervalContent)
+        document.querySelector(".title__letter").textContent = "";
+        text__letter.textContent = "";
+        currentIndexLetter = 0
+        currentIndexTitle = 0
+        document.querySelector("#heart__letter").classList.remove("animationOp");
+        document.querySelector(".love__img").classList.remove("animationOp");
+        document.querySelector("#mewmew").classList.remove("animationOp");
+        document.querySelectorAll(".heart").forEach((item) => {
+            item.classList.remove("animation")
+        })
+        $(".box__letter").slideUp();
+        $(".letter__border").slideUp();
+    })
+
+
+
+    let mailBox = document.querySelector('.mail')
+    let boxmail = document.querySelector('.boxMail')
+    var close = document.querySelector('.fa-xmark')
+    // OPEN NEXT PAGE
+
+    mailBox.onclick = function(){
+
+        document.getElementById("wrapper")
+        .style.display = "none";
+
+        document.getElementById("nextPage")
+        .style.display = "flex";
+
+    }
+
+    close.addEventListener('click', function () {
+        boxmail.classList.remove('active')
+    })
+    
+    const canvas = document.getElementById("confetti");
+
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+
+    for(let i=0;i<250;i++){
+
+      confetti.push({
+
+        x:Math.random()*canvas.width,
+
+        y:Math.random()*canvas.height-canvas.height,
+
+        r:Math.random()*6+2,
+
+        d:Math.random()*200,
+
+        color:`hsl(${Math.random()*360},100%,70%)`,
+
+        tilt:Math.random()*10-10,
+
+        speed:Math.random()*3+2
+
+      });
+
+    }
+
+    function drawConfetti(){
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      confetti.forEach(c=>{
+
+        ctx.beginPath();
+
+        ctx.lineWidth=c.r;
+
+        ctx.strokeStyle=c.color;
+
+        ctx.moveTo(c.x+c.tilt,c.y);
+
+        ctx.lineTo(c.x,c.y+c.tilt+c.r);
+
+        ctx.stroke();
+
+      });
+
+      updateConfetti();
+
+    }
+
+    function updateConfetti(){
+
+      confetti.forEach(c=>{
+
+        c.y+=c.speed;
+
+        c.x+=Math.sin(c.d);
+
+        if(c.y>canvas.height){
+
+          c.y=-20;
+
+          c.x=Math.random()*canvas.width;
+
+        }
+
+      });
+
+    }
+
+    setInterval(drawConfetti,20);
+
+    window.addEventListener("resize",()=>{
+
+      canvas.width=window.innerWidth;
+
+      canvas.height=window.innerHeight;
+
+    });
+    // HEART CURSOR
+
+const heartCursor =
+document.querySelector(".heart-cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+    heartCursor.style.left = e.clientX + "px";
+
+    heartCursor.style.top = e.clientY + "px";
+
+});
+    // BALL CURSOR
+
+const ballCursor =
+document.querySelector(".ball-cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+    // NEXT PAGE ACTIVE
+
+    if(
+        document.getElementById("nextPage")
+        .style.display === "flex"
+    ){
+
+        ballCursor.style.display = "block";
+
+        heartCursor.style.display = "none";
+
+        ballCursor.style.left =
+        e.clientX + "px";
+
+        ballCursor.style.top =
+        e.clientY + "px";
+
+    }
+
+    else{
+
+        ballCursor.style.display = "none";
+
+        heartCursor.style.display = "block";
+    }
+
+});
+// OPEN POPUP
+
+function openCard(title,text,image){
+
+    document.getElementById("popupCard")
+    .style.display = "flex";
+
+    document.getElementById("popupTitle")
+    .innerHTML = title;
+
+    document.getElementById("popupText")
+    .innerHTML = text;
+
+    document.getElementById("popupImg")
+    .src = image;
+}
+
+// CLOSE POPUP
+
+function closeCard(){
+
+    document.getElementById("popupCard")
+    .style.display = "none";
+}
+
+// PASSWORD SYSTEM
+
+let password = "";
+
+// ADD NUMBER
+
+function addNumber(num){
+
+    password += num;
+
+    document.getElementById(
+    "passwordInput"
+    ).value = password;
+}
+
+// CLEAR
+
+function clearPassword(){
+
+    password = password.slice(0,-1);
+
+    document.getElementById(
+    "passwordInput"
+    ).value = password;
+}
+
+// CHECK PASSWORD
+// --------------------------------------------------------------------------------------
+function checkPassword(){
+
+    if(password === "090125"){
+
+        // HIDE LOCK SCREEN
+
+        document.getElementById(
+        "lockScreen"
+        ).style.display = "none";
+
+        // OPEN CAT PAGE
+
+        document.getElementById(
+        "catPage"
+        ).style.display = "flex";
+
+    }
+
+    else{
+
+        alert("Wrong Password D.... P****** 💔");
+
+        password = "";
+
+        document.getElementById(
+        "passwordInput"
+        ).value = "";
+    }
+}
+/* =========================
+   CAT PAGE FUNCTION
+========================= */
+
+let noCount = 0;
+
+const catImages = [
+
+"./images/f1.gif",
+"./images/cute2.gif",
+"./images/hand.gif",
+"./images/final.gif"
+
+];
+
+const catTexts = [
+
+"Will you open the birthday surprise? 💖",
+
+"You mean YES right? 🥺",
+
+"Your hand slipped right? 😭",
+
+"Pretty Please 💕"
+
+];
+
+// NO BUTTON
+
+function changeCat(){
+
+    noCount++;
+
+    if(noCount < catImages.length){
+
+        document.getElementById(
+        "catImg"
+        ).src = catImages[noCount];
+
+        document.getElementById(
+        "catText"
+        ).innerHTML = catTexts[noCount];
+    }
+
+    // YES BUTTON GROW
+
+    let yesBtn =
+    document.getElementById("yesBtn");
+
+    yesBtn.style.width =
+    (180 + noCount * 80) + "px";
+
+    yesBtn.style.height =
+    (70 + noCount * 20) + "px";
+
+    yesBtn.style.fontSize =
+    (2.2 + noCount * 0.5) + "rem";
+
+    // HIDE NO BUTTON
+
+    if(noCount >= 3){
+
+        document.getElementById(
+        "noBtn"
+        ).style.display = "none";
+    }
+
+}
+
+// OPEN WISH PAGE
+
+function openWishPage(){
+
+    document.getElementById(
+    "catPage"
+    ).style.display = "none";
+
+    document.getElementById(
+    "wrapper"
+    ).style.display = "block";
+}
+// Prevent going back
+
+// history.pushState(null, null, location.href);
+
+// window.addEventListener("popstate", function () {
+
+//     history.pushState(null, null, location.href);
+
+// });
+document.body.style.cursor =
+'url("./images/magic-wand.png") 16 16, auto';
+function burstBalloon(title,text,image){
+
+    const balloon = event.currentTarget;
+
+    balloon.classList.add("burst");
+
+    setTimeout(() => {
+
+        openCard(title,text,image);
+
+    },500);
+
+}
+// OPEN FINAL PAGE
+
+document.getElementById("finalBtn")
+.addEventListener("click",function(){
+
+    document.getElementById(
+    "wrapper"
+    ).style.display="none";
+
+    document.getElementById(
+    "finalPage"
+    ).style.display="flex";
+
+});
+
+
+// LAST MESSAGE
+
+function showEndMessage(){
+
+    document.getElementById(
+    "endMessage"
+    ).style.display="flex";
+
+}
+
+function burstBalloon(title,text,image){
+
+    const balloon = event.currentTarget;
+
+    balloon.classList.add("burst");
+
+    balloonsLeft--;
+
+    setTimeout(() => {
+
+        balloon.style.visibility = "hidden";
+
+        openCard(title,text,image);
+
+        if(balloonsLeft === 0){
+
+            document.getElementById("finalBtn")
+            .style.display = "block";
+
+        }
+
+    },500);
+
+}
+function openFinalPage(){
+
+    document.getElementById("popupCard")
+    .style.display = "none";
+
+    document.getElementById("nextPage")
+    .style.display = "none";
+
+    document.getElementById("finalPage")
+    .style.display = "flex";
+}
+</script>
+
+</html>
